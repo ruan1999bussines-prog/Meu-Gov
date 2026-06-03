@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>gov.br - Documentos Digitais</title>
+    <style>
+        :root {
+            --azul-gov: #1351B4;
+            --azul-escuro: #004085;
+            --cinza-fundo: #F8F9FA;
+            --cinza-escuro: #333333;
+            --branco: #FFFFFF;
+            --verde-gov: #148444;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: var(--cinza-fundo);
+            color: var(--cinza-escuro);
+            padding-bottom: 80px;
+            perspective: 1000px; /* Necessário para o efeito 3D de virar o card */
+        }
+
+        /* Cabeçalho */
+        .header-logado {
+            background-color: var(--azul-gov);
+            color: var(--branco);
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .saudacao p {
+            margin: 5px 0 0 0;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        /* Container Principal */
+        .container-documentos {
+            padding: 20px;
+        }
+
+        .titulo-secao {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: var(--azul-escuro);
+        }
+
+        /* EFEITO 3D: Container do Card */
+        .flip-container {
+            width: 100%;
+            height: 200px;
+            margin-bottom: 25px;
+            cursor: pointer;
+        }
+
+        /* Este elemento vai girar */
+        .flipper {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+        }
+
+        /* Classe que o JavaScript vai adicionar para virar o card */
+        .flipper.virado {
+            transform: rotateY(180deg);
+        }
+
+        /* Frente e Verso do Card */
+        .front, .back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden; /* Esconde a parte de trás enquanto gira */
+            border-radius: 15px;
+            padding: 20px;
+            box-sizing: border-box;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        /* Lado da Frente */
+        .front {
+            background: linear-gradient(135deg, #1351B4 0%, #004085 100%);
+            z-index: 2;
+            transform: rotateY(0deg);
+        }
+
+        .doc-cpf .front {
+            background: linear-gradient(135deg, #148444 0%, #0f5132 100%);
+        }
+
+        /* Lado de Trás (Verso com QR Code) */
+        .back {
+            background: #ffffff;
+            color: #333333;
+            transform: rotateY(180deg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #e0e0e0;
+        }
+
+        .doc-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .doc-nome {
+            font-size: 18px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .doc-numero {
+            font-family: monospace;
+            font-size: 20px;
+            letter-spacing: 1px;
+        }
+
+        .qr-code-simulado {
+            width: 110px;
+            height: 110px;
+            background-color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 10px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        /* Menu Inferior */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 65px;
+            background-color: var(--branco);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #757575;
+            background: none;
+            border: none;
+            font-size: 12px;
+        }
+
+        .nav-item.active {
+            color: var(--azul-gov);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-logado">
+        <div class="saudacao">
+            <span style="font-size: 14px;">Olá, estudante de TI</span>
+            <p>Fulano de Tal da Silva</p>
+        </div>
+        <div style="font-size: 22px;">🔔</div>
+    </div>
+
+    <main class="container-documentos">
+        <div class="titulo-secao">Meus Documentos (Toque para virar)</div>
+
+        <div class="flip-container" onclick="virarDocumento(this)">
+            <div class="flipper">
+                <div class="front">
+                    <div class="doc-header">
+                        <span style="font-size: 11px;">CARTEIRA DE IDENTIDADE NACIONAL</span>
+                        <span>🇧🇷</span>
+                    </div>
+                    <div class="doc-nome">FULANO DE TAL DA SILVA</div>
+                    <div class="doc-numero">000.000.000-0</div>
+                </div>
+                <div class="back">
+                    <div class="qr-code-simulado">QR CODE<br>SIMULADO</div>
+                    <p style="font-size: 11px; margin-top: 8px; color: #666;">Validador do Governo Federal</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="flip-container doc-cpf" onclick="virarDocumento(this)">
+            <div class="flipper">
+                <div class="front">
+                    <div class="doc-header">
+                        <span style="font-size: 11px;">RECEITA FEDERAL - CPF</span>
+                        <span>🔰</span>
+                    </div>
+                    <div class="doc-nome">FULANO DE TAL DA SILVA</div>
+                    <div class="doc-numero">123.456.789-00</div>
+                </div>
+                <div class="back">
+                    <div class="qr-code-simulado" style="background-color: #0f5132;">QR CODE<br>CPF</div>
+                    <p style="font-size: 11px; margin-top: 8px; color: #666;">Documento Digital Autêntico</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <nav class="bottom-nav">
+        <button class="nav-item">🏠<br>Início</button>
+        <button class="nav-item active">🪪<br>Documentos</button>
+        <button class="nav-item">🛠️<br>Serviços</button>
+        <button class="nav-item">👤<br>Perfil</button>
+    </nav>
+
+    <script>
+        // Lógica em JavaScript para alternar a classe de rotação 3D
+        function virarDocumento(elemento) {
+            const flipper = elemento.querySelector('.flipper');
+            flipper.classList.toggle('virado');
+        }
+    </script>
+</body>
+</html>
